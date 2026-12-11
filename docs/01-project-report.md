@@ -99,7 +99,18 @@ Be specific: name files, features and bugs you fixed. The grader compares this s
 
 **Role:** server-side logic, data management and deployment.
 
-**Contributions:** <!-- TODO Siddharth: e.g. Express app and routing (app.js, routes/), Mongoose models (models/), Passport authentication and session store, authorization and validation middleware (middleware.js, schema.js), Cloudinary upload (cloudConfig.js), Mapbox geocoding (controllers/listings.js), Render + Atlas deployment, backend bug fixes, requirements and design documentation (FRs/NFRs, use case, class and architecture diagrams), final PDF. -->
+**Contributions:**
+
+- **Express routing and application setup:** built the Express application (`app.js`) and the RESTful routers for listings, reviews and users (`routes/`), with controllers that keep request handling separate from routing (`controllers/`).
+- **Data modelling with MongoDB and Mongoose:** designed the `User`, `Listing` and `Review` schemas and their relationships (`models/`), including the post-delete hook that removes a listing's reviews when the listing is deleted.
+- **Authentication with Passport.js:** set up the local strategy with passport-local-mongoose for salted password hashing, plus sign-up, login (with redirect back to the requested page) and logout.
+- **Authorization middleware:** wrote `isLoggedIn`, `isOwner` and `isReviewAuthor` (`middleware.js`), so only listing owners can edit or delete listings and only review authors can delete reviews.
+- **Sessions and cookies:** configured express-session with a MongoDB session store (connect-mongo), `httpOnly` cookies with a 7-day expiry, and flash messages.
+- **Validation and error handling:** wrote the Joi schemas for server-side validation (`schema.js`), the `ExpressError` class and the `wrapAsync` helper (`utils/`), and the custom 404 and error handling.
+- **Cloudinary image upload:** integrated Multer with Cloudinary storage (`cloudConfig.js`) for uploading and replacing listing photos.
+- **Mapbox geocoding:** converted each listing's location to coordinates with the Mapbox Geocoding API (`controllers/listings.js`) for the map display.
+- **Deployment configuration:** deployed to Render with MongoDB Atlas, using environment-based configuration (`.env.example`).
+- **Documentation:** wrote the project report body, the functional and non-functional requirements, the use case diagram, the architecture, data flow and UML class diagrams, and the codebase section.
 
 ### Aaryan Desai: Frontend
 
