@@ -1,0 +1,33 @@
+@startuml sequence-create-listing
+title Data Flow - Create Listing (POST /listings)
+
+actor User
+participant Browser
+participant "Express Router" as R
+participant "Middleware" as MW
+participant "Multer /\nCloudinary" as Up
+participant "ListingController" as C
+participant "Mapbox\nGeocoding" as MB
+database "MongoDB" as DB
+
+User -> Browser : fill form, click Add
+Browser -> R : POST /listings (multipart/form-data)
+R -> MW : isLoggedIn
+MW --> R : ok (session user)
+R -> Up : upload.single('listing[image]')
+Up -> Up : store file in Cloudinary
+Up --> R : req.file {path, filename}
+R -> MW : validateListing (Joi)
+MW --> R : ok
+R -> C : createListing(req, res)
+C -> MB : forwardGeocode(location)
+MB --> C : geometry {Point, [lng, lat]}
+C -> DB : save Listing\n(owner, image, geometry)
+DB --> C : saved
+C --> Browser : 302 redirect /listings + flash
+Browser -> R : GET /listings
+R -> C : index()
+C -> DB : Listing.find({})
+DB --> C : listings
+C --> Browser : rendered index.ejs
+@enduml

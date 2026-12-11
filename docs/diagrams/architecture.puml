@@ -1,0 +1,49 @@
+@startuml architecture
+!pragma layout smetana
+title Wanderlust - System Architecture
+
+node "User's Browser" as Browser {
+  [EJS-rendered HTML\nBootstrap 5 + CSS] as UI
+  [script.js\n(form validation)] as JSVal
+  [map.js\n(Mapbox GL JS)] as JSMap
+}
+
+cloud "Render (Node.js 22)" {
+  node "Express App (app.js)" as App {
+    [Routers\nlisting / review / user] as Routes
+    [Middleware\nauth, ownership,\nJoi validation] as MW
+    [Controllers\nlistings / reviews / users] as Ctrl
+    [Models\nUser / Listing / Review] as Models
+    [Views (EJS + ejs-mate)] as Views
+    [Passport.js\n+ express-session] as Auth
+    [Multer +\nCloudinaryStorage] as Upload
+    [Error handler\nExpressError] as Err
+  }
+}
+
+database "MongoDB Atlas" as DB {
+  [listings]
+  [reviews]
+  [users]
+  [sessions]
+}
+
+cloud "Cloudinary" as Cloudinary
+cloud "Mapbox APIs" as Mapbox
+
+Browser --> Routes : HTTPS requests\n(GET / POST / PUT / DELETE\nvia method-override)
+Routes --> MW
+MW --> Auth
+MW --> Ctrl
+Routes --> Upload
+Upload --> Cloudinary : image upload
+Ctrl --> Models
+Models --> DB : Mongoose
+Auth --> DB : session store\n(connect-mongo)
+Ctrl --> Mapbox : forward geocoding
+Ctrl --> Views
+Views --> Browser : HTML response
+JSMap --> Mapbox : map tiles
+UI --> Cloudinary : load images
+Ctrl ..> Err : errors
+@enduml
