@@ -1,0 +1,53 @@
+@startuml use-case
+!pragma layout smetana
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+title Wanderlust - Use Case Diagram
+
+actor "Guest\n(not logged in)" as Guest
+actor "Registered User\n(Host / Reviewer)" as User
+actor "Cloudinary" as Cloud <<external system>>
+actor "Mapbox" as Mapbox <<external system>>
+
+User -|> Guest
+
+rectangle "Wanderlust" {
+  usecase "Browse listings" as UC1
+  usecase "View listing details" as UC2
+  usecase "View location on map" as UC3
+  usecase "Sign up" as UC4
+  usecase "Log in" as UC5
+  usecase "Log out" as UC6
+  usecase "Create listing" as UC7
+  usecase "Upload image" as UC8
+  usecase "Geocode location" as UC9
+  usecase "Edit own listing" as UC10
+  usecase "Delete own listing" as UC11
+  usecase "Add review" as UC12
+  usecase "Delete own review" as UC13
+  usecase "Toggle price with taxes" as UC14
+}
+
+Guest --> UC1
+Guest --> UC2
+Guest --> UC14
+Guest --> UC4
+Guest --> UC5
+
+User --> UC6
+User --> UC7
+User --> UC10
+User --> UC11
+User --> UC12
+User --> UC13
+
+UC2 .> UC3 : <<include>>
+UC7 .> UC8 : <<include>>
+UC7 .> UC9 : <<include>>
+UC10 .> UC8 : <<extend>>\n(new photo)
+
+UC8 --> Cloud
+UC9 --> Mapbox
+UC3 --> Mapbox
+@enduml
