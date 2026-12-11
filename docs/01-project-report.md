@@ -86,7 +86,7 @@ We followed an **iterative / Agile** model, building the application in two-week
 | Maps | Mapbox Geocoding API + Mapbox GL JS | Converts addresses to coordinates and draws interactive maps |
 | Version control | Git + GitHub | Change tracking and collaboration |
 | Deployment | Render (app), MongoDB Atlas (database) | Free hosting with Git-based deploys |
-| Planning and diagrams | Mermaid (UML), Markdown | Diagrams kept as text in the repository alongside the code |
+| Planning and diagrams | PlantUML (UML diagrams), Markdown | Diagrams kept as text in the repository alongside the code |
 
 ## 1.7 Team Roles and Contributions
 
