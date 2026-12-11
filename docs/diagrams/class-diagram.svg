@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="930" viewBox="0 0 1240 930" font-family="Segoe UI, Arial, sans-serif"><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#333" stroke-width="1.4"/></marker>
+<marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#333" stroke-width="1.3"/></marker>
+<marker id="diamond" viewBox="0 0 20 10" refX="1" refY="5" markerWidth="20" markerHeight="10" orient="auto"><path d="M1,5 L10,1 L19,5 L10,9 z" fill="#333" stroke="#333"/></marker>
+</defs>
+<rect width="1240" height="930" fill="#fff"/>
+<text x="620" y="34" font-size="19" font-weight="600" text-anchor="middle" fill="#222">Class Diagram – Wanderlust</text>
+<rect x="20" y="60" width="149.8" height="24" rx="0" fill="#f1f3f5" stroke="#888" stroke-width="1.2"/>
+<rect x="20" y="84" width="1200" height="486" rx="0" fill="#fcfcfc" stroke="#888" stroke-width="1.2"/>
+<text x="30" y="77" font-size="13" font-weight="600" text-anchor="start" fill="#222">Models (Mongoose)</text>
+<rect x="50" y="110" width="310" height="248" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M50,140 L360,140" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M50,330 L360,330" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="205" y="130" font-size="14" font-weight="700" text-anchor="middle" fill="#222">Listing</text>
+<text x="60" y="158" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- _id : ObjectId</text>
+<text x="60" y="176" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- title : String {required}</text>
+<text x="60" y="194" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- description : String</text>
+<text x="60" y="212" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- image : Image</text>
+<text x="60" y="230" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- price : Number</text>
+<text x="60" y="248" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- location : String</text>
+<text x="60" y="266" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- country : String</text>
+<text x="60" y="284" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- geometry : GeoPoint</text>
+<text x="60" y="302" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- owner : ObjectId «ref User»</text>
+<text x="60" y="320" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- reviews : ObjectId[] «ref Review»</text>
+<text x="60" y="348" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">«post findOneAndDelete» deleteReviews()</text>
+<rect x="480" y="110" width="270" height="212" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M480,140 L750,140" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M480,240 L750,240" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="615" y="130" font-size="14" font-weight="700" text-anchor="middle" fill="#222">User</text>
+<text x="490" y="158" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- _id : ObjectId</text>
+<text x="490" y="176" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- username : String {unique}</text>
+<text x="490" y="194" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- email : String {required, unique}</text>
+<text x="490" y="212" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- hash : String</text>
+<text x="490" y="230" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- salt : String</text>
+<text x="490" y="258" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ register(user, password)</text>
+<text x="490" y="276" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ authenticate()</text>
+<text x="490" y="294" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ serializeUser()</text>
+<text x="490" y="312" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ deserializeUser()</text>
+<rect x="900" y="110" width="290" height="142" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M900,140 L1190,140" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M900,240 L1190,240" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="1045" y="130" font-size="14" font-weight="700" text-anchor="middle" fill="#222">Review</text>
+<text x="910" y="158" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- _id : ObjectId</text>
+<text x="910" y="176" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- comment : String</text>
+<text x="910" y="194" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- rating : Number {1..5}</text>
+<text x="910" y="212" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- createdAt : Date</text>
+<text x="910" y="230" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- author : ObjectId «ref User»</text>
+<rect x="50" y="430" width="160" height="102" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M50,474 L210,474" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M50,520 L210,520" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="130" y="447" font-size="11.5" font-weight="400" text-anchor="middle" fill="#555" font-style="italic">«embedded»</text>
+<text x="130" y="464" font-size="14" font-weight="700" text-anchor="middle" fill="#222">Image</text>
+<text x="60" y="492" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- url : String</text>
+<text x="60" y="510" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- filename : String</text>
+<rect x="230" y="430" width="200" height="102" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M230,474 L430,474" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M230,520 L430,520" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="330" y="447" font-size="11.5" font-weight="400" text-anchor="middle" fill="#555" font-style="italic">«embedded»</text>
+<text x="330" y="464" font-size="14" font-weight="700" text-anchor="middle" fill="#222">GeoPoint</text>
+<text x="240" y="492" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- type : &quot;Point&quot;</text>
+<text x="240" y="510" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">- coordinates : Number[2]</text>
+<path d="M360,150 L480,150" fill="none" stroke="#333" stroke-width="1.3"/>
+<text x="420" y="142" font-size="12" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">owns ◀</text>
+<text x="368" y="166" font-size="12" font-weight="400" text-anchor="start" fill="#222">0..*</text>
+<text x="472" y="166" font-size="12" font-weight="400" text-anchor="end" fill="#222">1</text>
+<path d="M750,150 L900,150" fill="none" stroke="#333" stroke-width="1.3"/>
+<text x="825" y="142" font-size="12" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">writes ▶</text>
+<text x="758" y="166" font-size="12" font-weight="400" text-anchor="start" fill="#222">1</text>
+<text x="892" y="166" font-size="12" font-weight="400" text-anchor="end" fill="#222">0..*</text>
+<path d="M360,340 L1045,340 L1045,252" fill="none" stroke="#333" stroke-width="1.3" marker-start="url(#diamond)"/>
+<text x="820" y="332" font-size="12" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">has ▶</text>
+<text x="386" y="332" font-size="12" font-weight="400" text-anchor="start" fill="#222">1</text>
+<text x="1053" y="270" font-size="12" font-weight="400" text-anchor="start" fill="#222">0..*</text>
+<path d="M130,358 L130,430" fill="none" stroke="#333" stroke-width="1.3" marker-start="url(#diamond)"/>
+<text x="138" y="422" font-size="12" font-weight="400" text-anchor="start" fill="#222">1</text>
+<path d="M330,358 L330,430" fill="none" stroke="#333" stroke-width="1.3" marker-start="url(#diamond)"/>
+<text x="338" y="422" font-size="12" font-weight="400" text-anchor="start" fill="#222">1</text>
+<rect x="20" y="620" width="105.4" height="24" rx="0" fill="#f1f3f5" stroke="#888" stroke-width="1.2"/>
+<rect x="20" y="644" width="640" height="266" rx="0" fill="#fcfcfc" stroke="#888" stroke-width="1.2"/>
+<text x="30" y="637" font-size="13" font-weight="600" text-anchor="start" fill="#222">Controllers</text>
+<rect x="40" y="668" width="220" height="192" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M40,712 L260,712" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M40,724 L260,724" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="150" y="685" font-size="11.5" font-weight="400" text-anchor="middle" fill="#555" font-style="italic">«controller»</text>
+<text x="150" y="702" font-size="14" font-weight="700" text-anchor="middle" fill="#222">ListingController</text>
+<text x="50" y="742" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ index()</text>
+<text x="50" y="760" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ renderNewForm()</text>
+<text x="50" y="778" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ showListing()</text>
+<text x="50" y="796" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ createListing()</text>
+<text x="50" y="814" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ renderEditForm()</text>
+<text x="50" y="832" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ updateListing()</text>
+<text x="50" y="850" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ deleteListing()</text>
+<rect x="280" y="668" width="170" height="102" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M280,712 L450,712" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M280,724 L450,724" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="365" y="685" font-size="11.5" font-weight="400" text-anchor="middle" fill="#555" font-style="italic">«controller»</text>
+<text x="365" y="702" font-size="14" font-weight="700" text-anchor="middle" fill="#222">ReviewController</text>
+<text x="290" y="742" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ createReview()</text>
+<text x="290" y="760" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ deleteReview()</text>
+<rect x="470" y="668" width="170" height="156" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M470,712 L640,712" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M470,724 L640,724" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="555" y="685" font-size="11.5" font-weight="400" text-anchor="middle" fill="#555" font-style="italic">«controller»</text>
+<text x="555" y="702" font-size="14" font-weight="700" text-anchor="middle" fill="#222">UserController</text>
+<text x="480" y="742" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ renderSignupForm()</text>
+<text x="480" y="760" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ Signup()</text>
+<text x="480" y="778" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ renderLoginForm()</text>
+<text x="480" y="796" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ Login()</text>
+<text x="480" y="814" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ Logout()</text>
+<rect x="700" y="620" width="157.20000000000002" height="24" rx="0" fill="#f1f3f5" stroke="#888" stroke-width="1.2"/>
+<rect x="700" y="644" width="520" height="266" rx="0" fill="#fcfcfc" stroke="#888" stroke-width="1.2"/>
+<text x="710" y="637" font-size="13" font-weight="600" text-anchor="start" fill="#222">Middleware &amp; Utils</text>
+<rect x="715" y="668" width="190" height="174" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M715,712 L905,712" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M715,724 L905,724" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="810" y="685" font-size="11.5" font-weight="400" text-anchor="middle" fill="#555" font-style="italic">«module»</text>
+<text x="810" y="702" font-size="14" font-weight="700" text-anchor="middle" fill="#222">Middleware</text>
+<text x="725" y="742" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ isLoggedIn()</text>
+<text x="725" y="760" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ savedRedirectUrl()</text>
+<text x="725" y="778" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ isOwner()</text>
+<text x="725" y="796" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ isReviewAuthor()</text>
+<text x="725" y="814" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ validateListing()</text>
+<text x="725" y="832" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ validateReview()</text>
+<rect x="955" y="668" width="250" height="104" rx="0" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.3"/>
+<path d="M955,698 L1205,698" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<path d="M955,744 L1205,744" fill="none" stroke="#8a6d1d" stroke-width="1.1"/>
+<text x="1080" y="688" font-size="14" font-weight="700" text-anchor="middle" fill="#222">ExpressError</text>
+<text x="965" y="716" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ statusCode : Number</text>
+<text x="965" y="734" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ message : String</text>
+<text x="965" y="762" font-size="12.5" font-weight="400" text-anchor="start" fill="#222">+ ExpressError(statusCode, message)</text>
+<rect x="1020" y="812" width="120" height="68" rx="0" fill="#f4f4f4" stroke="#777" stroke-width="1.3"/>
+<path d="M1020,856 L1140,856" fill="none" stroke="#777" stroke-width="1.1"/>
+<path d="M1020,868 L1140,868" fill="none" stroke="#777" stroke-width="1.1"/>
+<text x="1080" y="829" font-size="11.5" font-weight="400" text-anchor="middle" fill="#555" font-style="italic">«JavaScript»</text>
+<text x="1080" y="846" font-size="14" font-weight="700" text-anchor="middle" fill="#222">Error</text>
+<path d="M1080,812 L1080,772" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M905,728 L955,728" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="930" y="720" font-size="12" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">«throw»</text>
+<path d="M340,620 L340,570" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="350" y="600" font-size="12" text-anchor="start" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">«use»</text>
+<path d="M810,620 L810,570" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="820" y="600" font-size="12" text-anchor="start" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">«use»</text>
+</svg>

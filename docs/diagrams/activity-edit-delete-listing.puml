@@ -1,0 +1,50 @@
+@startuml activity-edit-delete-listing
+title Activity Diagram: Edit / Delete Listing
+
+|User|
+start
+:Open own listing;
+|Browser|
+:Show Edit and Delete\nbuttons (owner only);
+|User|
+if (Action?) then (edit)
+  :Click "Edit";
+  |Server|
+  :isLoggedIn, then isOwner;
+  if (Owner?) then (no)
+    :Flash "You don't\nhave permission…",\nredirect to listing;
+    stop
+  else (yes)
+  endif
+  :Render the edit form with\na 250px photo preview;
+  |User|
+  repeat
+    :Change the details;\noptionally choose a\nnew photo;
+    |Browser|
+  repeat while (Fields valid?\nPhoto JPG/PNG?) is ([no] show messages) not ([yes])
+  |Server|
+  if (New photo\nchosen?) then (yes)
+    |Cloudinary|
+    :Store the\nnew photo;
+    |Server|
+  else (no)
+  endif
+  :Joi validation, update the\nlisting (keep the old photo\nif none was chosen);
+  :Flash "Successfully\nupdated listing!";
+else (delete)
+  |User|
+  :Click "Delete",\nconfirm the prompt;
+  |Server|
+  :isLoggedIn, then isOwner;
+  if (Owner?) then (no)
+    :Flash "You don't\nhave permission…";
+    stop
+  else (yes)
+  endif
+  :Delete the listing; the\npost-delete hook also\ndeletes its reviews;
+  :Flash "Successfully\ndeleted listing!";
+  |User|
+  :Show all listings;
+endif
+stop
+@enduml

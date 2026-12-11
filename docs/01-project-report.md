@@ -3,8 +3,9 @@
 **Project:** Wanderlust: A Full-Stack Property Rental Platform
 **Course:** COSC3506 Final Project
 **Team:** Aaryan Desai (5148990) · Siddharth Patel (5145783)
-**Repository:** <!-- TODO: full repo URL, e.g. https://github.com/Coscc3506finalproject/wanderlust -->
-**Live application:** <!-- TODO: Render URL -->
+**Repository:** https://github.com/Coscc3506finalproject/Major-project
+**Live application:** https://major-project-lty1.onrender.com
+**Submission date:** 12 December 2026
 
 ## 1.1 Overview
 
@@ -28,7 +29,7 @@ The application has a server-rendered frontend (EJS templates styled with Bootst
 
 **Out of scope:** bookings, payments, messaging between users, and admin moderation. These are listed under Future Work.
 
-**Change from the proposal:** The proposal scheduled a search/filter UI for weeks 7–8. <!-- TODO: one sentence on why it was dropped, e.g. time was prioritised for authorization, maps and deployment --> We removed it from the feature set (commit `952d2e1`). The category icons on the home page are decorative only.
+**Change from the proposal:** The proposal included a search/filter UI. The navbar search box and the category icons were built only as page elements: no server route or controller handles search or filtering, so neither does anything. Rather than list a feature that does not work, we removed "Search and filter listings" from the feature list, and it is listed under Future Work (1.8). On the live site the search box and category icons are still visible but decorative.
 
 ## 1.3 Capabilities
 
@@ -51,15 +52,17 @@ The application has a server-rendered frontend (EJS templates styled with Bootst
 
 ## 1.5 Software Engineering Model
 
-We followed an **iterative / Agile** model, building the application in two-week increments. Each increment produced a working version that we could run, test and commit.
+We followed an **iterative / Agile** model, building the application in short increments. Each increment produced a working version that we could run, test and commit.
 
 | Iteration | Focus |
 |---|---|
-| Weeks 1–2 | Project setup, Mongoose models, basic listing CRUD |
-| Weeks 3–4 | User authentication, sessions, flash messages |
-| Weeks 5–6 | Authorization, reviews, Cloudinary image upload |
-| Weeks 7–8 | Mapbox geocoding and maps, styling |
-| Weeks 9–10 | Bug fixing, testing, deployment, documentation |
+| 1 | Project setup, listing model, listing CRUD routes and pages |
+| 2 | User authentication, sessions, sign up and login pages, flash messages |
+| 3 | Authorization, reviews and star rating, Cloudinary photo upload |
+| 4 | Mapbox geocoding and map display, styling and responsive layout |
+| 5 | Testing, bug fixing, deployment to Render and MongoDB Atlas, documentation |
+
+The dates, owners and dependencies of each task are in section 4, Gantt Chart.
 
 **Why Agile over Waterfall:**
 
@@ -68,7 +71,7 @@ We followed an **iterative / Agile** model, building the application in two-week
 3. **Small team, short timeline.** With two people and one semester, a lightweight process with weekly check-ins suited us better than heavy up-front documentation.
 4. **A working product at every stage.** If time ran short, we would still have a deployable application. This is how we handled cutting search/filter.
 
-**Process:** We held short weekly check-ins, divided work by layer (frontend and backend), and used Git and GitHub for version control, committing each piece of work separately so the history shows incremental progress.
+**Process:** We held short weekly check-ins and divided work by layer (frontend and backend).
 
 ## 1.6 Tools, Languages and Frameworks
 

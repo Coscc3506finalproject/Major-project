@@ -1,0 +1,44 @@
+@startuml activity-review
+title Activity Diagram: Add / Delete Review
+
+|User|
+start
+:Open a listing page;
+|Server|
+:Load the listing with its\nreviews and their authors;
+if (User logged in?) then (no)
+  :Render reviews only:\nno form, no Delete;
+  stop
+else (yes)
+  :Render the page with\nthe review form;
+endif
+|User|
+if (Action?) then (add review)
+  repeat
+    :Pick 1 to 5 stars and\nwrite a comment;
+    |Browser|
+  repeat while (Star rating picked and\ncomment filled in?) is ([no] Show "Please\nchoose a star\nrating" / errors) not ([yes])
+  |Server|
+  :isLoggedIn, then Joi:\nrating 1-5, comment;
+  if (Valid?) then (no)
+    :Error page\n(HTTP 400);
+    stop
+  else (yes)
+    :Save the review (author =\nuser), add it to the listing;
+    :Flash "Created new review!",\nreload the listing page;
+  endif
+else (delete review)
+  |User|
+  :Click "Delete" on\nown review (only the\nauthor sees it);
+  |Server|
+  :isLoggedIn, then\nisReviewAuthor;
+  if (Is the review's\nauthor?) then (no)
+    :Flash "You don't\nhave permission…";
+  else (yes)
+    :Remove the review from the\nlisting ($pull), delete it;
+    :Flash "Successfully\ndeleted review!";
+  endif
+  :Reload the listing page;
+endif
+stop
+@enduml

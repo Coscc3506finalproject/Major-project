@@ -45,7 +45,7 @@ User --> UC13
 UC2 .> UC3 : <<include>>
 UC7 .> UC8 : <<include>>
 UC7 .> UC9 : <<include>>
-UC10 .> UC8 : <<extend>>\n(new photo)
+UC8 .> UC10 : <<extend>>\n[new photo chosen]
 
 UC8 --> Cloud
 UC9 --> Mapbox

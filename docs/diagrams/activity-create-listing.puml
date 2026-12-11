@@ -1,0 +1,40 @@
+@startuml activity-create-listing
+title Activity Diagram: Create Listing
+
+|User|
+start
+:Click "List your\nhome";
+|Server|
+if (Logged in?\n(isLoggedIn)) then (no)
+  :Save requested URL,\nflash error,\nredirect to /login;
+  |User|
+  :Log in (see the\nSign Up / Log In\ndiagram);
+  |Server|
+else (yes)
+endif
+:Render the New\nListing form;
+|User|
+repeat
+  :Fill in title,\ndescription, photo,\nprice, country,\nlocation;
+  |Browser|
+  :Check fields; photo\nmust be JPG/PNG\nunder 10 MB; show\nphoto preview;
+repeat while (All fields\nvalid?) is ([no] show messages) not ([yes])
+:Submit the form\n(multipart), disable\nthe button;
+|Cloudinary|
+:Store the photo,\nreturn URL and\nfilename;
+|Server|
+:Validate the data\nwith Joi;
+if (Valid?) then (no)
+  :Error page\n(HTTP 400);
+  stop
+else (yes)
+endif
+|Mapbox|
+:Geocode the\nlocation to\n[lng, lat];
+|Server|
+:Save the listing:\nowner = current user,\nimage URL, geometry;
+:Flash "Successfully\nmade a new listing!";
+|User|
+:Show all listings,\nincluding the new one;
+stop
+@enduml

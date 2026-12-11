@@ -1,0 +1,45 @@
+@startuml activity-auth
+title Activity Diagram: Sign Up / Log In / Log Out
+
+|User|
+start
+if (Has an account?) then (no)
+  :Open the Sign up page,\nenter username, email\nand password;
+  |Browser|
+  if (Required fields and\nemail format OK?) then (no)
+    :Highlight the\ninvalid fields;
+    stop
+  else (yes)
+  endif
+  |Server|
+  :Register the user: salt\nand hash the password;
+  if (Username or email\nalready registered?) then (yes)
+    :Flash error,\nredirect to /signup;
+    stop
+  else (no)
+    :Log the new user in,\nflash "Welcome to\nWanderlust!";
+  endif
+else (yes)
+  |User|
+  :Open the Login page,\nenter username and\npassword;
+  |Browser|
+  if (Username and\npassword filled in?) then (no)
+    :Highlight the\nempty fields;
+    stop
+  else (yes)
+  endif
+  |Server|
+  if (Passport: password\nmatches stored hash?) then (no)
+    :Flash error,\nredirect to /login;
+    stop
+  else (yes)
+    :Create the session,\nflash "Welcome back!";
+    :Redirect to the page the\nuser asked for, or /listings;
+  endif
+endif
+|User|
+:Click "Logout";
+|Server|
+:End the session\n(req.logout), flash\n"Goodbye!";
+stop
+@enduml

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="800" viewBox="0 0 1180 800" font-family="Segoe UI, Arial, sans-serif"><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#333" stroke-width="1.4"/></marker>
+<marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#333" stroke-width="1.3"/></marker>
+<marker id="diamond" viewBox="0 0 20 10" refX="1" refY="5" markerWidth="20" markerHeight="10" orient="auto"><path d="M1,5 L10,1 L19,5 L10,9 z" fill="#333" stroke="#333"/></marker>
+</defs>
+<rect width="1180" height="800" fill="#fff"/>
+<text x="590" y="34" font-size="19" font-weight="600" text-anchor="middle" fill="#222">Use Case Diagram – Wanderlust</text>
+<rect x="250" y="64" width="640" height="712" rx="0" fill="#fdfdfd" stroke="#555" stroke-width="1.4"/>
+<text x="570" y="88" font-size="15" font-weight="600" text-anchor="middle" fill="#222">Wanderlust</text>
+<circle cx="110" cy="182" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M110,193 L110,228" fill="none" stroke="#222" stroke-width="1.6"/>
+<path d="M88,206 L132,206" fill="none" stroke="#222" stroke-width="1.6"/>
+<path d="M92,256 L110,228 L128,256" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="110" y="276" font-size="13" font-weight="600" text-anchor="middle" fill="#222">Guest</text>
+<text x="110" y="292" font-size="13" font-weight="600" text-anchor="middle" fill="#222">(not logged in)</text>
+<circle cx="110" cy="536" r="11" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M110,547 L110,582" fill="none" stroke="#222" stroke-width="1.6"/>
+<path d="M88,560 L132,560" fill="none" stroke="#222" stroke-width="1.6"/>
+<path d="M92,610 L110,582 L128,610" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="110" y="630" font-size="13" font-weight="600" text-anchor="middle" fill="#222">Registered User</text>
+<text x="110" y="646" font-size="13" font-weight="600" text-anchor="middle" fill="#222">(Host / Reviewer)</text>
+<rect x="975" y="268" width="170" height="64" rx="0" fill="#eef4fb" stroke="#33557a" stroke-width="1.3"/>
+<text x="1060" y="292" font-size="11.5" font-weight="400" text-anchor="middle" fill="#33557a" font-style="italic">«external system»</text>
+<text x="1060" y="312" font-size="14" font-weight="600" text-anchor="middle" fill="#222">Mapbox</text>
+<rect x="975" y="516" width="170" height="64" rx="0" fill="#eef4fb" stroke="#33557a" stroke-width="1.3"/>
+<text x="1060" y="540" font-size="11.5" font-weight="400" text-anchor="middle" fill="#33557a" font-style="italic">«external system»</text>
+<text x="1060" y="560" font-size="14" font-weight="600" text-anchor="middle" fill="#222">Cloudinary</text>
+<path d="M134,206 L292,120" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,206 L292,176" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,206 L292,232" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,206 L292,288" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,206 L292,344" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,560 L292,430" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,560 L292,486" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,560 L292,572" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,560 L292,628" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,560 L292,684" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M134,560 L292,740" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M848,176 L975,286" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M848,430 L975,314" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M848,548 L975,548" fill="none" stroke="#555" stroke-width="1.2"/>
+<path d="M110,520 L110,316" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#tri)"/>
+<path d="M508,176 L632,176" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="570" y="170" font-size="12" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">«include»</text>
+<path d="M506.5642334824453,482.2621260151038 L633.4357665175547,433.7378739848962" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="570" y="440" font-size="12" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">«include»</text>
+<path d="M506.24793625134816,490.12607726292 L633.7520637486518,543.87392273708" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="604" y="512" font-size="12" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">«include»</text>
+<path d="M632.2680643957289,549.6194996855544 L507.73193560427114,570.3805003144456" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="600" y="577" font-size="12" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">«extend»</text>
+<text x="600" y="592" font-size="12" text-anchor="middle" fill="#444" stroke="#fff" stroke-width="4" paint-order="stroke">[new photo chosen]</text>
+<ellipse cx="400" cy="120" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="124.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Browse listings</text>
+<ellipse cx="400" cy="176" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="180.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">View listing details</text>
+<ellipse cx="400" cy="232" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="236.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Toggle price with taxes</text>
+<ellipse cx="400" cy="288" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="292.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Sign up</text>
+<ellipse cx="400" cy="344" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="348.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Log in</text>
+<ellipse cx="400" cy="430" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="434.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Log out</text>
+<ellipse cx="400" cy="486" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="490.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Create listing</text>
+<ellipse cx="400" cy="572" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="576.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Edit own listing</text>
+<ellipse cx="400" cy="628" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="632.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Delete own listing</text>
+<ellipse cx="400" cy="684" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="688.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Add review</text>
+<ellipse cx="400" cy="740" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="400" y="744.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Delete own review</text>
+<ellipse cx="740" cy="176" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="740" y="180.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">View location on map</text>
+<ellipse cx="740" cy="430" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="740" y="434.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Geocode location</text>
+<ellipse cx="740" cy="548" rx="108" ry="23" fill="#fff8dc" stroke="#8a6d1d" stroke-width="1.2"/>
+<text x="740" y="552.5" font-size="13" font-weight="400" text-anchor="middle" fill="#222">Upload image</text>
+</svg>

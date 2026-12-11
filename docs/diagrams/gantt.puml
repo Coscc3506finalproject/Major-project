@@ -1,0 +1,80 @@
+@startgantt gantt
+title Wanderlust – Project Schedule (Gantt Chart)
+printscale daily
+Project starts 2026-11-25
+saturday are colored in #EEEEEE
+sunday are colored in #EEEEEE
+
+-- Iteration 1: Setup and listing CRUD --
+[T1 Project setup: Express app, folders, packages] as [T1] on {Aaryan} {Siddharth} starts 2026-11-25 and ends 2026-11-25
+[T2 Listing model and sample data] as [T2] on {Siddharth} starts 2026-11-26 and ends 2026-11-26
+[T3 Listing CRUD routes and controller] as [T3] on {Siddharth} starts 2026-11-27 and ends 2026-11-28
+[T4 Page layout, navbar, footer, error page] as [T4] on {Aaryan} starts 2026-11-26 and ends 2026-11-27
+[T5 Listing pages: all listings, detail, new, edit] as [T5] on {Aaryan} starts 2026-11-28 and ends 2026-11-28
+[T1] -> [T2]
+[T2] -> [T3]
+[T1] -> [T4]
+[T4] -> [T5]
+
+-- Iteration 2: Authentication --
+[T6 User model, Passport, sessions] as [T6] on {Siddharth} starts 2026-11-29 and ends 2026-11-30
+[T7 Sign up, log in, log out routes; flash] as [T7] on {Siddharth} starts 2026-12-01 and ends 2026-12-01
+[T8 Sign up and login pages, flash messages] as [T8] on {Aaryan} starts 2026-11-29 and ends 2026-12-01
+[T3] -> [T6]
+[T6] -> [T7]
+[T5] -> [T8]
+
+-- Iteration 3: Authorization, reviews, photo upload --
+[T9 Authorization middleware (owner, author)] as [T9] on {Siddharth} starts 2026-12-02 and ends 2026-12-03
+[T10 Reviews: model, routes, Joi validation] as [T10] on {Siddharth} starts 2026-12-02 and ends 2026-12-04
+[T11 Cloudinary photo upload (Multer)] as [T11] on {Siddharth} starts 2026-12-04 and ends 2026-12-04
+[T12 Review form, star rating, form validation] as [T12] on {Aaryan} starts 2026-12-02 and ends 2026-12-04
+[T7] -> [T9]
+[T7] -> [T10]
+[T9] -> [T11]
+[T8] -> [T12]
+
+-- Iteration 4: Maps and styling --
+[T13 Mapbox geocoding of the location] as [T13] on {Siddharth} starts 2026-12-05 and ends 2026-12-06
+[T14 Map on the listing page] as [T14] on {Aaryan} starts 2026-12-07 and ends 2026-12-08
+[T15 Styling and responsive layout] as [T15] on {Aaryan} starts 2026-12-05 and ends 2026-12-07
+[T16 Photo preview on new and edit forms] as [T16] on {Aaryan} starts 2026-12-05 and ends 2026-12-06
+[T11] -> [T13]
+[T13] -> [T14]
+[T12] -> [T15]
+[T11] -> [T16]
+[M1 Features complete] as [M1] happens 2026-12-08
+[T10] -> [M1]
+[T14] -> [M1]
+[T15] -> [M1]
+[T16] -> [M1]
+
+-- Iteration 5: Testing, deployment, documentation --
+[T17 Deploy to Render with MongoDB Atlas] as [T17] on {Siddharth} starts 2026-12-09 and ends 2026-12-10
+[M2 App live on Render] as [M2] happens 2026-12-10
+[T18 Testing and bug fixing] as [T18] on {Aaryan} {Siddharth} starts 2026-12-09 and ends 2026-12-11
+[T19 Requirements: FRs, NFRs, use cases] as [T19] on {Siddharth} starts 2026-12-09 and ends 2026-12-10
+[T20 Wireframes and Gantt chart] as [T20] on {Aaryan} starts 2026-12-09 and ends 2026-12-11
+[T21 Activity diagrams] as [T21] on {Aaryan} starts 2026-12-11 and ends 2026-12-11
+[T22 Design: architecture, class diagram] as [T22] on {Siddharth} starts 2026-12-11 and ends 2026-12-11
+[T23 Project report] as [T23] on {Siddharth} starts 2026-12-11 and ends 2026-12-12
+[T24 User guide and screenshots] as [T24] on {Aaryan} starts 2026-12-11 and ends 2026-12-12
+[T25 Narrated demo video] as [T25] on {Aaryan} {Siddharth} starts 2026-12-12 and ends 2026-12-12
+[M3 Final PDF submitted (11 PM)] as [M3] happens 2026-12-12
+[M1] -> [T17]
+[T17] -> [M2]
+[M1] -> [T18]
+[M1] -> [T19]
+[M1] -> [T20]
+[T19] -> [T21]
+[T19] -> [T22]
+[T19] -> [T23]
+[M2] -> [T24]
+[T18] -> [T25]
+[T20] -> [M3]
+[T21] -> [M3]
+[T22] -> [M3]
+[T23] -> [M3]
+[T24] -> [M3]
+[T25] -> [M3]
+@endgantt

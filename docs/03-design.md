@@ -10,7 +10,7 @@ Wanderlust uses a **three-tier, server-rendered MVC architecture**:
 
 ![System Architecture](diagrams/architecture.png)
 
-*Source: `diagrams/architecture.puml`*
+*Source: `diagrams/architecture.puml` · Vector: `diagrams/architecture.svg`*
 
 ### Request lifecycle
 
@@ -68,7 +68,7 @@ Browser ─► Express (app.js)
 
 ![UML Class Diagram](diagrams/class-diagram.png)
 
-*Source: `diagrams/class-diagram.puml`*
+*Source: `diagrams/class-diagram.puml` · Vector: `diagrams/class-diagram.svg`*
 
 ### Collections and relationships
 
@@ -87,7 +87,7 @@ The most complex flow is creating a listing, which touches every tier and both e
 
 ![Sequence - Create Listing](diagrams/sequence-create-listing.png)
 
-*Source: `diagrams/sequence-create-listing.puml`*
+*Source: `diagrams/sequence-create-listing.puml` · Vector: `diagrams/sequence-create-listing.svg`*
 
 **Other flows, in summary:**
 - **View listing:** `GET /listings/:id` → `Listing.findById().populate(reviews → author).populate(owner)` → `show.ejs`. The listing's coordinates are passed to `map.js`, which draws the Mapbox map and marker in the browser.
@@ -127,16 +127,20 @@ Bootstrap 5.3.3 (CSS + JS), Font Awesome 6.7.2, Mapbox GL JS 3.18.1, Google Font
 
 ## 3.6 UI Wireframes
 
-The wireframes show the layout of each main page. Every page shares the same navbar (logo, Explore, "List your home", Sign up/Login or Logout), flash message area and footer.
+The wireframes show the layout of each main page on desktop and on a phone (under 576 px wide). The numbered notes on each wireframe explain its parts. Every page shares the same navbar (logo, Explore, the create-listing link, and Sign up/Login or Logout), the flash message area and the footer.
+
+> **Version note:** the wireframes show the updated frontend. The live site still has the earlier labels: the create-listing link reads "Airbnb your home" (not "List your home"), the navbar still contains an unused "Search destinations" box, and the login button reads "Sign Up". See 7, User Documentation, which describes the live site.
 
 ### All Listings (`/listings`)
-![Wireframe - All Listings](wireframes/listings-index.svg)
+![Wireframe - All Listings](wireframes/listings-index.png)
 
 ### Listing Detail (`/listings/:id`)
-![Wireframe - Listing Detail](wireframes/listing-show.svg)
+![Wireframe - Listing Detail](wireframes/listing-show.png)
 
 ### New / Edit Listing (`/listings/new`, `/listings/:id/edit`)
-![Wireframe - Listing Form](wireframes/listing-form.svg)
+![Wireframe - Listing Form](wireframes/listing-form.png)
 
 ### Sign Up / Log In (`/signup`, `/login`)
-![Wireframe - Auth](wireframes/auth.svg)
+![Wireframe - Auth](wireframes/auth.png)
+
+*Vector versions: `wireframes/*.svg`.*
