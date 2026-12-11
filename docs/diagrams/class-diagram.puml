@@ -1,0 +1,105 @@
+@startuml class-diagram
+!pragma layout smetana
+title Wanderlust - UML Class Diagram
+skinparam classAttributeIconSize 0
+
+package "Models (Mongoose)" {
+  class User {
+    - _id : ObjectId
+    - username : String {unique}
+    - email : String {required, unique}
+    - hash : String
+    - salt : String
+    + register(user, password) : User
+    + authenticate() : Function
+    + serializeUser() : Function
+    + deserializeUser() : Function
+  }
+
+  class Listing {
+    - _id : ObjectId
+    - title : String {required}
+    - description : String
+    - image : Image
+    - price : Number
+    - location : String
+    - country : String
+    - geometry : GeoPoint
+    - owner : ObjectId <<ref User>>
+    - reviews : ObjectId[] <<ref Review>>
+    + <<post findOneAndDelete>> deleteReviews()
+  }
+
+  class Review {
+    - _id : ObjectId
+    - comment : String
+    - rating : Number {1..5}
+    - createdAt : Date
+    - author : ObjectId <<ref User>>
+  }
+
+  class Image <<embedded>> {
+    - url : String
+    - filename : String
+  }
+
+  class GeoPoint <<embedded>> {
+    - type : "Point"
+    - coordinates : Number[2]
+  }
+}
+
+package "Controllers" {
+  class ListingController {
+    + index(req, res)
+    + renderNewForm(req, res)
+    + showListing(req, res)
+    + createListing(req, res)
+    + renderEditForm(req, res)
+    + updateListing(req, res)
+    + deleteListing(req, res)
+  }
+  class ReviewController {
+    + createReview(req, res)
+    + deleteReview(req, res)
+  }
+  class UserController {
+    + renderSignupForm(req, res)
+    + Signup(req, res)
+    + renderLoginForm(req, res)
+    + Login(req, res)
+    + Logout(req, res)
+  }
+}
+
+package "Middleware & Utils" {
+  class Middleware {
+    + isLoggedIn(req, res, next)
+    + savedRedirectUrl(req, res, next)
+    + isOwner(req, res, next)
+    + isReviewAuthor(req, res, next)
+    + validateListing(req, res, next)
+    + validateReview(req, res, next)
+  }
+  class ExpressError {
+    + statusCode : Number
+    + message : String
+  }
+  class Error
+  ExpressError --|> Error
+}
+
+User "1" -- "0..*" Listing : owns >
+User "1" -- "0..*" Review : writes >
+Listing "1" *-- "0..*" Review : has >
+Listing *-- "1" Image
+Listing *-- "1" GeoPoint
+
+ListingController ..> Listing : uses
+ReviewController ..> Review : uses
+ReviewController ..> Listing : uses
+UserController ..> User : uses
+Middleware ..> Listing
+Middleware ..> Review
+Middleware ..> ExpressError : throws
+@enduml
